@@ -24,3 +24,64 @@ Logic blocks can be thought of as a separate modules like lego blocks which can 
 
 
 Programmable interconnection is used for allocating resources among configurable logic blocks (CLBs); where routing paths contain wire segments of varying lengths that can be connected via anti-fuse or memory-based techniques.
+
+Each CLB is tied to a switch matrix to access the general routing structure. The switch matrix provides programmable multiplexers, which are used to select the signals in a given routing channel and thereby connect vertical and horizontal lines.
+
+The I/O blocks (IOBs) are used to interface the CLBs and routing architecture to the external components.
+
+In earlier FPGAs, there was no processor to run any software; hence implementing an application implied designing the circuit from scratch. So, we could have configured an FPGA to be as simple as an OR gate or as complex as the multi-core processor.
+
+The basic FPGA architecture has developed through the addition of more specialized programmable function blocks like ALUs, block RAM, multiplexers, DSP-48, and microprocessors.
+
+### FPGA Design Flow
+The design flow illustrates the pipeline for implementing and programming any given logic on the physical board. I chose to dub this design flow as FPGA Development Life Cycle or FDLC because of its analogy with SDLC.
+
+FPGA architectural design flow comprises design entry, logic synthesis, design implementation, device programming, and design verification. However, the exact steps vary with manufactures.
+
+![image](https://user-images.githubusercontent.com/102989131/229097958-6fb99604-9ffa-4489-b368-ab3323781e58.png)
+
+**Design Entry**
+The description of the logic can be made using either a schematic editor, a finite state machine (FSM) editor, or a hardware description language (HDL). This is done by selecting components from a given library and providing a direct mapping of the design functions to selected computing blocks.
+
+When designs with a very large amount of function become difficult to manage graphically, HDL may be used to capture the design either in a structural or in a behavioral way. Besides VHDL and Verilog, which are the most established HDLs, several C-like languages are also available such as Handel-C, Impulse C, and System C.
+
+**Logic Synthesis**
+
+This process translates the above VHDL code into a device netlist format for depicting a complete circuit with logical elements. Synthesis involves checking the code syntax and analyzing the hierarchy of the design architecture. Next, the code is compiled along with optimization and the generated netlist is saved as a .ngc file.
+
+**Design Implementation**
+
+The design implementation process consists of the following steps:
+
+![image](https://user-images.githubusercontent.com/102989131/229098649-858a6ca9-e5ef-47ab-8243-01f88b124d83.png)
+
+* **Translate:** This process combines all the input netlists into the logic design file which is saved as a .ngd file. Here user constraints file assigns the ports to the physical elements.
+
+![image](https://user-images.githubusercontent.com/102989131/229098904-d61b07a7-43e8-4c2e-97cc-6a6f2e58968e.png)
+
+* **Map:** This involves mapping the logic defined by the .ngd file into the components of FPGA and then generating a .ncd file.
+
+![image](https://user-images.githubusercontent.com/102989131/229099144-20f6ce6e-cfb9-43f8-abd6-1a93e57fb19f.png)
+
+* **Place and Route:** Here routing places the sub-blocks from the above process into the logic blocks according to the constraints and then connect those blocks.
+
+**Device Programming**
+
+The above mentioned routed design must be loaded and converted into a format supported by the FPGA. Hence, the routed .ncd file is given to the BitGen program, which generates a bitstream file that contains all the programming information for an FPGA.
+
+**Design Verification**
+
+This is done all along with the design flow for ensuring that the logic behaves as intended. The following simulations are involved in this process:
+
+* Behavioral Simulation (RTL Simulation)
+* Functional Simulation
+* Static Timing Simulation
+
+These simulations are done in order to emulate the behavior of the components by providing test patterns to the inputs of the design and observing the outputs.
+
+
+
+
+
+
+
