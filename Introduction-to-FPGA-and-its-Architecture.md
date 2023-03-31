@@ -8,7 +8,21 @@ On the other hand, we have the Application Specific Integrated Circuits (ASICs) 
 **FPGAs act as a middle ground between these two architectural paradigms!**
 Having said that, FPGAs are less energy efficient when compared to ASICs and also not suitable for large volume productions. However, they are reprogrammable and have low NRE(Non Recurring Engineering refers to the one-time cost to research, design, develop and test a new product or product enhancement) costs when compared to an ASIC.
 
-**3 major components of FPGA architecture**
+### **FPGA Resources**
+
+The optimal amount of FPGA resources required, and additionally, the kind of FPGA resources required is dependent on project requirements. Some projects may require a high number of I/Os whereas some projects may just need the DSP slices of an FPGAs. Following are the major FPGA resources:
+
+* Logic resources (LUTs, Flip-Flop, etc)
+* Memory resources (Distributed RAM, Block RAM, etc)
+* Clock resources (PLL, MMCM, etc)
+* I/Os (Single-ended and differential)
+* DSP slices
+* Hard-blocks such as ARM cores, PCIe, 100G Ethernet, Interlaken, etc
+* MGT Transceivers
+
+
+
+**The 3 major components of FPGA architecture**
 * Configurable Logic Blocks — which implement logic functions
 * Programmable Interconnects — which implement routing.
 * Programmable I/O Blocks — which connect with external components.
