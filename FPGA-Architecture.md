@@ -17,6 +17,10 @@ Having said that, FPGAs are less energy efficient when compared to ASICs and als
                                 
          Figure 2: Basic architecture of FPGA
 
+
 Logic blocks implement the logical functions required by the design and consist of various components such as transistor pairs, look-up tables (LUTs), flip flops, and multiplexers.
 
-logic blocks can be thought of as a separate modules like lego blocks which can operate in parallel. Unlike a lego block, a logic block is configurable i.e. its internal state can be controlled and can hook these together by programming the interconnects in order to build something meaningful.
+Logic blocks can be thought of as a separate modules like lego blocks which can operate in parallel. Unlike a lego block, a logic block is configurable i.e. its internal state can be controlled and can hook these together by programming the interconnects in order to build something meaningful.
+
+
+Programmable interconnection is used for allocating resources among configurable logic blocks (CLBs); where routing paths contain wire segments of varying lengths that can be connected via anti-fuse or memory-based techniques.
